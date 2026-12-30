@@ -44,9 +44,12 @@ class Settings:
         self.environment: str = os.getenv("ENVIRONMENT", "development")
 
         default_sqlite_path = (BASE_DIR / "transitflow_local.db").as_posix()
-        raw_db_url = os.getenv("DATABASE_URL", f"sqlite:///{default_sqlite_path}")
+        raw_db_url = (os.getenv("DATABASE_URL") or "").strip() or f"sqlite:///{default_sqlite_path}"
         self.database_url: str = _normalize_database_url(raw_db_url)
         self.is_postgres: bool = self.database_url.startswith("postgresql")
+
+        static_env = (os.getenv("STATIC_DIR") or "").strip()
+        self.static_dir: Path | None = Path(static_env) if static_env else None
 
         raw_origins = os.getenv(
             "CORS_ORIGINS",
