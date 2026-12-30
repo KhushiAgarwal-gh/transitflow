@@ -1,0 +1,5 @@
+# Optional distributed batch engine dependency
+# Install separately when running backend/app/pipeline/pyspark_etl.py
+# Java 17+ required for PySpark 4.x; Java 8/11 for PySpark 3.5.x
+pyspark>=3.5.0,<4.0.0
+pyarrow>=15.0.0

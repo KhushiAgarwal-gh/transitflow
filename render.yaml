@@ -1,0 +1,29 @@
+databases:
+  - name: transitflow-db
+    databaseName: transitflow
+    user: transitflow_user
+    plan: free
+
+services:
+  - type: web
+    name: transitflow-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: transitflow-db
+          property: connectionString
+      - key: ENVIRONMENT
+        value: production
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: SAMPLE_CSV_PATH
+        value: ../data/sample_data.csv
+      - key: CORS_ORIGINS
+        sync: false # Set to your deployed Vercel URL (e.g., https://your-app.vercel.app)
+      - key: PYTHON_VERSION
+        value: 3.12.7
