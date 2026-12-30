@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 
 from sqlalchemy import func
 
@@ -16,8 +17,26 @@ logger = logging.getLogger("transitflow.db")
 
 def init_db(seed_demo_if_empty: bool = True) -> None:
     """Create all database tables and optionally seed the synthetic demo dataset."""
-    Base.metadata.create_all(bind=engine)
     settings = get_settings()
+    max_attempts = 15 if settings.is_postgres else 1
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            Base.metadata.create_all(bind=engine)
+            last_exc = None
+            break
+        except Exception as exc:
+            last_exc = exc
+            logger.warning(
+                "Database not ready yet (attempt %d/%d): %s",
+                attempt,
+                max_attempts,
+                exc,
+            )
+            if attempt < max_attempts:
+                time.sleep(2)
+    if last_exc is not None:
+        raise last_exc
 
     if not (seed_demo_if_empty and settings.auto_seed):
         return
