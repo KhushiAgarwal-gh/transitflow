@@ -1,3 +1,23 @@
+---
+title: Transitflow
+emoji: 🚇
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
+---
+title: Transitflow
+emoji: 🚇
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # TransitFlow — Smart Public Transport Data Analytics Platform
 
 A full-stack, production-ready public transportation analytics platform featuring a **React + Vite + Recharts** enterprise dashboard, a **FastAPI + SQLAlchemy** REST API, **PostgreSQL** storage, and a reusable **Bronze → Silver → Gold Medallion ETL Pipeline** (implemented in both **Pandas** and **PySpark**).
