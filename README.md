@@ -1,5 +1,14 @@
 # TransitFlow — Smart Public Transport Data Analytics Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-0D9488?style=for-the-badge)](https://transitflow-api-production.up.railway.app/)
+[![API Docs](https://img.shields.io/badge/API%20Docs-Swagger-2563EB?style=for-the-badge)](https://transitflow-api-production.up.railway.app/docs)
+[![Health Check](https://img.shields.io/badge/Status-Online-16A34A?style=for-the-badge)](https://transitflow-api-production.up.railway.app/api/health)
+
+**Live Public URLs (verified working from any device):**
+- **Live App:** https://transitflow-api-production.up.railway.app/
+- **Swagger API Docs:** https://transitflow-api-production.up.railway.app/docs
+- **Health Check:** https://transitflow-api-production.up.railway.app/api/health
+
 A full-stack, production-ready public transportation analytics platform featuring a **React + Vite + Recharts** enterprise dashboard, a **FastAPI + SQLAlchemy** REST API, **PostgreSQL** storage, and a reusable **Bronze → Silver → Gold Medallion ETL Pipeline** (implemented in both **Pandas** and **PySpark**).
 
 > **Data Transparency Note:** The bundled `data/sample_data.csv` is a clearly labeled **synthetic demo dataset** (`data_source=SYNTHETIC_DEMO`) containing 1,147 rows across 10 routes over 45 days, including intentional duplicates, missing values, and invalid records so you can observe the ETL data-cleaning workflow immediately. Users can upload their own real-world transit CSV datasets at any time via the **Data Pipeline** module.
@@ -181,7 +190,12 @@ git push -u origin main
    - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com` (no trailing slash)
 4. Click **Deploy**. `frontend/vercel.json` handles SPA client-side routing automatically.
 
-> **Deployment Status:** Deployment configurations (`render.yaml`, `backend/Dockerfile`, `frontend/vercel.json`, `.env.example`) are ready in this repository. Live public URLs will appear once you authenticate and deploy via your GitHub, Render, and Vercel accounts.
+> **Live Deployment Status:** Deployed as a single-container Docker app (React Frontend + FastAPI Backend + Swagger Docs) on Railway:
+> - **Live App:** https://transitflow-api-production.up.railway.app/
+> - **Swagger Docs:** https://transitflow-api-production.up.railway.app/docs
+> - **Health Check:** https://transitflow-api-production.up.railway.app/api/health
+>
+> Alternative configs (`render.yaml`, `backend/Dockerfile`, `frontend/vercel.json`) are also included for split Render + Vercel deployments.
 
 ---
 
